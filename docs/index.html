@@ -5,16 +5,16 @@
 <meta name="description" content="Baixe o Órbita para Windows. Mantenha os mods da equipe sincronizados antes de cada partida de Lethal Company.">
 <meta name="theme-color" content="#0b0b0e"><meta property="og:title" content="Órbita • BZN Developments"><meta property="og:description" content="Um launcher para manter a equipe na mesma versão dos mods de Lethal Company."><meta property="og:image" content="https://losts0uldev.github.io/bzn-orbita-lc/assets/panel.png">
 <link rel="icon" href="./assets/bzn.png"><link rel="preload" href="assets/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
-<body id="topo">
+<link rel="stylesheet" href="style.css?v=5"><script src="app.js?v=5" defer></script></head>
+<body id="topo"><div class="scrollmeter"></div>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
 </defs></svg>
 <header><nav class="wrap"><a class="logo" href="#topo"><img src="assets/bzn.png" width="44" height="44" alt=""><span>BZN<small>DEVELOPMENTS</small></span></a>
-<div class="links"><a href="#launcher">Launcher</a><a href="#instalar">Instalação</a><a href="#duvidas">Dúvidas</a></div>
-<div class="actions"><button id="motion" aria-label="Pausar animações" title="Pausar animações"><i></i></button><a class="outline" href="#download">Baixar <svg><use href="#down"/></svg></a><button id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button></div></nav></header>
+<div class="links"><a href="#launcher">Launcher</a><a href="#showcase">Abertura</a><a href="#instalar">Instalação</a><a href="#duvidas">Dúvidas</a></div>
+<div class="actions"><a class="outline" href="#download">Baixar <svg><use href="#down"/></svg></a><button id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button></div></nav></header>
 <main>
 <section class="hero" id="launcher">
 <div class="art" aria-hidden="true"><div class="sun"></div><canvas id="space"></canvas><div class="glass"></div></div>
@@ -24,23 +24,36 @@
 <h1>ÓRBITA<span>.</span></h1>
 <h2>Sua equipe na mesma versão.</h2>
 <p>O Órbita confere os mods, instala o que mudou e abre o jogo. Sem precisar comparar pastas antes de cada partida.</p>
-<div class="buttons"><a class="cta download" href="https://github.com/LostS0ulDev/bzn-orbita-lc/releases/download/launcher/BZN-4.2.0.0.exe"><svg><use href="#down"/></svg>Baixar para Windows</a><button class="watch"><b>▶</b> Ver abertura</button></div>
+<div class="buttons"><a class="cta download" href="https://github.com/LostS0ulDev/bzn-orbita-lc/releases/download/launcher/BZN-4.2.0.0.exe"><svg><use href="#down"/></svg>Baixar para Windows</a><a class="watch" href="#showcase">Ver abertura <svg><use href="#next"/></svg></a></div>
 <div class="meta mono"><span class="ver">V4.2.0</span> <em>•</em> <span class="size">1,61 MB</span> <em>•</em> WINDOWS 10 / 11</div>
 <div class="required">Requer Lethal Company e BepInEx 5.4.23.5 instalados.</div>
 </div></div>
-<div class="telemetry wrap mono"><a href="#instalar"><span>↓</span> COMO FUNCIONA</a><div class="ticks"></div><div>BZN <strong>✦</strong> 1966720</div></div>
+<div class="telemetry wrap mono"><a href="#showcase"><span>↓</span> EXPLORAR</a><div class="ticks"></div><div>BZN <strong>✦</strong> 1966720</div></div>
 </section>
+<section id="showcase" aria-labelledby="filmTitle">
+<div class="horizon" aria-hidden="true"><div></div></div>
+<div class="aura" aria-hidden="true"></div>
+<div class="wrap cinema">
+<div class="filmhead"><div class="mono kicker">01 &nbsp; / &nbsp; SHOWCASE</div><h2 id="filmTitle">Órbita <span>em ação.</span></h2>
+<div class="mono reel"><i></i> ABERTURA &nbsp; / &nbsp; 4.2</div></div>
+<div class="film"><div class="brackets" aria-hidden="true"></div>
+<div class="display"><video muted autoplay playsinline loop disablepictureinpicture preload="auto" aria-label="Abertura animada da BZN e demonstração da atualização de mods" poster="assets/panel.png" src="assets/flight.mp4"></video></div>
+<div class="transport"><span class="mono clock">00:00</span><div class="rail"><div></div></div><span class="mono total">00:07</span>
+<button class="expand" aria-label="Ampliar abertura" title="Ampliar"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+</div>
+<div class="caption">Demonstração do launcher com progresso simulado.</div>
+</div></section>
 <section id="instalar" class="wrap section reveal">
-<div class="mono kicker">01 &nbsp; / &nbsp; INSTALAÇÃO</div>
+<div class="mono kicker">02 &nbsp; / &nbsp; INSTALAÇÃO</div>
 <h2>Da pasta à <span>partida.</span></h2>
 <div class="walk"><div class="steps">
 <button class="step active" aria-pressed="true" data-pct="12"><small>01</small><div><h3>Prepare o jogo</h3><p>Instale o jogo e o BepInEx 5.4.23.5. Confira se a versão do jogo é a mesma do anfitrião e feche o jogo.</p></div></button>
 <button class="step" aria-pressed="false" data-pct="65"><small>02</small><div><h3>Escolha a pasta</h3><p>Abra o EXE do Órbita. No primeiro acesso, confirme a pasta ou selecione Lethal Company.exe. As configurações da equipe podem substituir as suas.</p></div></button>
 <button class="step" aria-pressed="false" data-pct="100"><small>03</small><div><h3>Entre na partida</h3><p>Aguarde a sincronização. O jogo abre automaticamente. Nas próximas partidas, use sempre o Órbita para receber as atualizações.</p></div></button>
 </div>
-<div class="device"><div class="screen"><img src="assets/panel.png" loading="lazy" alt="Interface do Órbita com o mascote da BZN"><div class="mini"><div><span id="state">Verificando instalação</span> <b id="percent">12%</b></div><div class="meter"><i></i></div></div></div><span class="mono">PRÉVIA INTERATIVA &nbsp; / &nbsp; <span id="stepno">01</span> DE 03</span></div></div>
+<div class="device"><div class="screen"><div class="diagram" aria-hidden="true"><div class="ring"></div><div class="ring second"></div><div class="hub"><svg viewBox="0 0 64 64"><g><rect x="5" y="10" width="54" height="36" rx="5"/><path d="M21 55h22M32 46v9M20 28l8 8 15-16"/></g><g><path d="M5 17q0-5 5-5h14l7 8h23q5 0 5 5v22q0 5-5 5H10q-5 0-5-5zM5 26h54"/></g><g><path d="M32 14C14 9 10 14 5 40Q1 62 21 45H43Q63 62 59 40C54 14 50 9 32 14ZM14 30h13M20 24v12M43 27h1M50 33h1"/></g></svg></div></div><div class="mini"><div><span id="state">Verificando instalação</span> <b id="percent">12%</b></div><div class="meter"><i></i></div></div></div><span class="mono">PRÉVIA INTERATIVA &nbsp; / &nbsp; <span id="stepno">01</span> DE 03</span></div></div>
 </section>
-<section class="wrap section reveal" id="duvidas"><div class="mono kicker">02 &nbsp; / &nbsp; SUPORTE</div><h2>Antes de <span>jogar.</span></h2>
+<section class="wrap section reveal" id="duvidas"><div class="mono kicker">03 &nbsp; / &nbsp; SUPORTE</div><h2>Antes de <span>jogar.</span></h2>
 <details open><summary>O download inclui o jogo?</summary><p>Não. O arquivo é o launcher de mods da BZN. Você precisa de uma instalação compatível de Lethal Company no Windows e do BepInEx 5.4.23.5.</p></details>
 <details><summary>Preciso baixar um novo EXE a cada atualização?</summary><p>Desde a versão 4.1, o Órbita consulta o GitHub ao abrir. Ele verifica as assinaturas dos manifestos do launcher e dos mods. É preciso ter internet. Quando há diferenças nos mods, o pacote completo é baixado para aplicar os arquivos necessários.</p></details>
 <details><summary>O que acontece com os meus mods?</summary><p>Arquivos substituídos e algumas DLLs conflitantes vão para Orbita-Backups na pasta do jogo. Outros mods extras podem continuar ativos e causar incompatibilidades. Seus saves ficam fora da sincronização.</p></details>
@@ -50,5 +63,5 @@
 <section id="download" class="wrap reveal"><div class="end"><div class="mono">BZN DEVELOPMENTS &nbsp; / &nbsp; <span class="ver">V4.2.0</span></div><h2>Pronto para <span>embarcar?</span></h2><div class="buttons"><a class="cta download" href="https://github.com/LostS0ulDev/bzn-orbita-lc/releases/download/launcher/BZN-4.2.0.0.exe"><svg><use href="#down"/></svg>Baixar para Windows</a><button id="share"><svg><use href="#copy"/></svg><span aria-live="polite">Copiar link</span></button></div><p>Apenas o launcher. O jogo base é necessário.</p></div></section>
 </main>
 <footer class="wrap"><a class="logo" href="#topo"><img src="assets/bzn.png" alt="" width="38" height="38"><span>BZN<small>DEVELOPMENTS</small></span></a><p>Projeto independente da comunidade de Lethal Company.</p><a href="#topo">Voltar ao topo ↑</a></footer>
-<dialog aria-label="Abertura do Órbita"><form method="dialog"><button aria-label="Fechar vídeo">×</button></form><video controls muted playsinline preload="none" src="assets/orbita.mp4"></video><p>Prévia da interface com progresso simulado.</p></dialog>
+
 </body></html>
