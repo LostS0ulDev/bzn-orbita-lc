@@ -13,7 +13,7 @@ function guidePosition(){
  current=i
  steps.forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i)})
  $('.diagram').dataset.step=i
- $('#state').textContent=['BZN-Orbita.zip','Extrair tudo','BZN-Online.exe','Lethal Company'][i]
+ $('#state').textContent=['BZN-Portatil.zip','Extrair tudo','BZN-Online.exe','Lethal Company'][i]
  $('#stepno').textContent='0'+(i+1)
  $('.meter i').style.width=$('#percent').textContent=(i+1)*25+'%'
  $('.hub').animate([{transform:'rotateY(-85deg) scale(.68)',opacity:.1},{transform:'none',opacity:1}],{duration:510,easing:'cubic-bezier(.2,.85,.2,1)'})
@@ -87,4 +87,5 @@ for(const el of all('.buttons a,.buttons button,.outline')){
  el.addEventListener('pointerleave',()=>el.style.translate='')
 }
 for(const d of all('details'))d.addEventListener('toggle',()=>{if(d.open)d.querySelector('p').animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'})})
+
 
