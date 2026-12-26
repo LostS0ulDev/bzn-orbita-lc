@@ -33,7 +33,7 @@ function track(){
  if(!inView||document.hidden)return
  bar.style.transform='scaleX('+(clip.currentTime/clip.duration||0)+')'
  chapters.forEach((c,n)=>{
- const pct=Math.max(0,Math.min(1,(clip.currentTime-marks[n])/((marks[n+1]||24.53)-marks[n])))
+ const pct=Math.max(0,Math.min(1,(clip.currentTime-marks[n])/((marks[n+1]||clip.duration||18.33)-marks[n])))
  c.style.setProperty('--elapsed',pct)
  c.classList.toggle('now',pct>0&&pct<1)
  })
@@ -87,3 +87,4 @@ for(const el of all('.buttons a,.buttons button,.outline')){
  el.addEventListener('pointerleave',()=>el.style.translate='')
 }
 for(const d of all('details'))d.addEventListener('toggle',()=>{if(d.open)d.querySelector('p').animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'})})
+
