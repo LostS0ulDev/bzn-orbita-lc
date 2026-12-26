@@ -3,26 +3,31 @@ $('#menu').onclick=()=>{let v=$('.links').classList.toggle('open');$('#menu').se
 $('.links').onclick=()=>{if($('.links').classList.contains('open'))$('#menu').click()}
 const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');io.unobserve(x.target)}}),{rootMargin:'0px 0px 70px 0px'})
 all('.reveal').forEach(x=>{x.classList.add('wait');io.observe(x)})
-all('.step').forEach((el,i)=>el.onclick=()=>{
- all('.step').forEach(b=>{b.classList.toggle('active',b===el);b.setAttribute('aria-pressed',b===el)})
- $('.diagram').dataset.step=i;$('#state').textContent=['Verificando instalação','Sincronizando os mods','Abrindo Lethal Company'][i];$('#stepno').textContent='0'+(i+1)
- $('.meter i').style.width=$('#percent').textContent=el.dataset.pct+'%'
-})
+const guide=$('#instalar'), pin=$('.pin'),steps=[...all('.step')]
+let current=-1
+function guidePosition(){
+ const rect=guide.getBoundingClientRect(), distance=rect.height-pin.offsetHeight
+ if(distance<1)return
+ const t=clamp(-rect.top/distance),i=Math.min(3,Math.floor(t*4))
+ if(i===current)return
+ current=i
+ steps.forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i)})
+ $('.diagram').dataset.step=i
+ $('#state').textContent=['BZN-Orbita.zip','Extrair tudo','BZN-Online.exe','Lethal Company'][i]
+ $('#stepno').textContent='0'+(i+1)
+ $('.meter i').style.width=$('#percent').textContent=(i+1)*25+'%'
+ $('.hub').animate([{transform:'rotateY(-85deg) scale(.68)',opacity:.1},{transform:'none',opacity:1}],{duration:510,easing:'cubic-bezier(.2,.85,.2,1)'})
+}
+steps.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+guide.getBoundingClientRect().top+(guide.offsetHeight-pin.offsetHeight)*(i+.5)/4,behavior:'smooth'}))
+
 $('#share').onclick=async()=>{let url=location.href.split('#')[0];try{await navigator.clipboard.writeText(url);$('#share span').textContent='Link copiado';setTimeout(()=>$('#share span').textContent='Copiar link',2400)}catch{prompt('Copie o link do site',url)}}
 $('.hero').addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){let x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('.person').style.setProperty('--x',x*19+'px');$('.person').style.setProperty('--y',y*13+'px');window.orbitPoint=[x,y]}})
-fetch('https://api.github.com/repos/LostS0ulDev/bzn-orbita-lc/releases/tags/launcher',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(r=>{
- const rank=s=>s.match(/\d+/g).reduce((v,n)=>v*1000+Number(n),0)
- const a=r.assets.filter(x=>/^BZN-\d+\.\d+\.\d+\.\d+\.exe$/.test(x.name)&&x.state==='uploaded'&&/^sha256:[a-f0-9]{64}$/.test(x.digest)).sort((a,b)=>rank(b.name)-rank(a.name))[0]
- if(!a||rank(a.name)<rank('4.2.0.0'))return
- all('.download').forEach(el=>el.href='https://github.com/LostS0ulDev/bzn-orbita-lc/releases/download/launcher/'+a.name)
- all('.ver').forEach(el=>el.textContent='V'+a.name.slice(4,-4).replace(/\.0$/,''))
- $('.size').textContent=(a.size/1e6).toFixed(2).replace('.',',')+' MB';$('#digest').textContent=a.digest.slice(7).toUpperCase()
-}).catch(()=>{})
 if(window.WebGL2RenderingContext)import('./space.js').catch(()=>root.classList.remove('webgl'))
 
 const clip=$('video'), film=$('.film'),frame=$('#showcase'),bar=$('.rail div'),time=$('.clock')
 let inView=false, timer=0
 const stamp=t=>'00:'+String(Math.floor(t||0)).padStart(2,'0')
+clip.onloadedmetadata=()=>$('.total').textContent=stamp(clip.duration);if(clip.duration)clip.onloadedmetadata()
 function track(){
  if(!inView||document.hidden)return
  bar.style.transform='scaleX('+(clip.currentTime/clip.duration||0)+')'
@@ -52,6 +57,7 @@ let ticking=false
 const meter=$('.scrollmeter'),art=$('.art'),subject=$('.person img')
 function position(){
  ticking=false
+ guidePosition()
  const y=window.scrollY,h=innerHeight,box=frame.getBoundingClientRect()
  meter.style.transform='scaleX('+clamp(y/(document.documentElement.scrollHeight-h))+')'
  if(box.top<h+80&&box.bottom>-50){
