@@ -5,7 +5,7 @@
 <meta name="description" content="Baixe o Órbita para Windows. Mantenha os mods da equipe sincronizados antes de cada partida de Lethal Company.">
 <meta name="theme-color" content="#0b0b0e"><meta property="og:title" content="Órbita • BZN Developments"><meta property="og:description" content="Um launcher para manter a equipe na mesma versão dos mods de Lethal Company."><meta property="og:image" content="https://losts0uldev.github.io/bzn-orbita-lc/assets/panel.png">
 <link rel="icon" href="./assets/bzn.png"><link rel="preload" href="assets/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6"><script src="app.js?v=6" defer></script></head>
+<link rel="stylesheet" href="style.css?v=7"><script src="app.js?v=7" defer></script></head>
 <body id="topo"><div class="scrollmeter"></div>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
@@ -17,16 +17,16 @@
 <div class="actions"><a class="outline" href="#download">Baixar <svg><use href="#down"/></svg></a><button id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button></div></nav></header>
 <main>
 <section class="hero" id="launcher">
-<div class="art" aria-hidden="true"><div class="sun"></div><canvas id="space"></canvas><div class="glass"></div></div>
+<div class="art" aria-hidden="true"><div class="sun"></div><div class="streaks"><i></i><i></i><i></i></div><canvas id="space"></canvas><div class="glass"></div></div>
 <div class="wrap stage">
 <div class="person"><div class="target"></div><img src="assets/cartola.png" alt="Mascote da BZN de cartola e macacão roxo" fetchpriority="high" draggable="false"><div class="id mono"><b>01</b> CARTOLA <span>✦</span></div></div>
 <div class="intro"><div class="eyebrow mono"><i></i> LETHAL COMPANY <span>/</span> MOD LAUNCHER</div>
 <h1>ÓRBITA<span>.</span></h1>
 <h2>Todo mundo na mesma versão.</h2>
 <p>Abra o Órbita. Ele sincroniza os mods da equipe e inicia o Lethal Company pra você.</p>
-<div class="buttons"><a class="cta download" download href="assets/BZN-Orbita.zip"><svg><use href="#down"/></svg>Baixar launcher</a><a class="watch" href="#showcase">Ver em ação <svg><use href="#next"/></svg></a></div>
+<div class="buttons"><a class="cta download" download href="assets/BZN-Orbita.zip"><svg><use href="#down"/></svg>Baixar launcher (.zip)</a><a class="watch" href="#showcase">Ver em ação <svg><use href="#next"/></svg></a></div>
 <div class="meta mono"><span class="ver">V4.2.0</span> <em>•</em> <span class="size">ZIP · 1,43 MB</span> <em>•</em> WINDOWS 10 / 11</div>
-<div class="required">Requer Lethal Company e BepInEx 5.4.23.5 instalados.</div>
+<div class="required">Requer o jogo e BepInEx 5.4.23.5.<br>Não tem o jogo? <a class="shop" href="https://store.steampowered.com/app/1966720/Lethal_Company/" target="_blank" rel="noopener">Lethal Company na Steam ↗</a></div>
 </div></div>
 <div class="telemetry wrap mono"><a href="#showcase"><span>↓</span> EXPLORAR</a><div class="ticks"></div><div>BZN <strong>✦</strong> 1966720</div></div>
 </section>
@@ -35,13 +35,13 @@
 <div class="aura" aria-hidden="true"></div>
 <div class="wrap cinema">
 <div class="filmhead"><div class="mono kicker">01 &nbsp; / &nbsp; SHOWCASE</div><h2 id="filmTitle">Órbita <span>em ação.</span></h2>
-<div class="mono reel"><i></i> LAUNCHER &nbsp; → &nbsp; SAVE 03</div></div>
+<div class="mono reel"><i></i> 1080P &nbsp; / &nbsp; SAVE 03</div></div>
 <div class="film"><div class="brackets" aria-hidden="true"></div>
-<div class="display"><video muted autoplay playsinline loop disablepictureinpicture preload="auto" aria-label="Do launcher à nave, com seleção do save 3 em partida local" poster="assets/panel.png" src="assets/showcase.mp4"></video></div>
-<div class="transport"><span class="mono clock">00:00</span><div class="rail"><div></div></div><span class="mono total">00:07</span>
+<div class="display"><video muted autoplay playsinline loop disablepictureinpicture preload="auto" aria-label="Do launcher à nave, com seleção do save 3 em partida local" poster="assets/panel.png" src="assets/flight-hd.mp4"></video></div>
+<div class="transport"><span class="mono clock">00:00</span><div class="rail"><div></div></div><span class="mono total">00:24</span>
 <button class="expand" aria-label="Ampliar abertura" title="Ampliar"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
 </div>
-<div class="caption">Progresso simulado no launcher. Captura real do jogo em modo local, com carregamentos abreviados.</div>
+<div class="chapters mono"><div><span>01</span>Launcher<i></i></div><div><span>02</span>Início<i></i></div><div><span>03</span>Save 03<i></i></div><div><span>04</span>Na nave<i></i></div></div><div class="caption">Progresso simulado no launcher. Captura real do jogo em modo local, com carregamentos abreviados.</div>
 </div></section>
 <section id="instalar"><div class="wrap section pin"><div class="guideInner">
 <div class="mono kicker">02 &nbsp; / &nbsp; INSTALAÇÃO</div>
@@ -57,7 +57,7 @@
 <details><summary>Posso jogar no celular?</summary><p>O site funciona no celular. O launcher e o jogo rodam no PC. Use “Copiar link” para abrir este site no computador.</p></details>
 <details><summary>Como conferir a origem do arquivo?</summary><p>O ZIP inclui o executável 4.2.0 disponível no <a href="https://github.com/LostS0ulDev/bzn-orbita-lc/releases/tag/launcher">repositório da BZN no GitHub</a>. O EXE não tem certificado comercial do Windows. Confira a origem e o hash SHA-256 do EXE extraído antes de abrir.</p><code id="digest">704475F8F3D5F35AACF69743755CD5E2537ABB12DBF7180C468046BC4E7FDBC8</code></details>
 </section>
-<section id="download" class="wrap reveal"><div class="end"><div class="mono">BZN DEVELOPMENTS &nbsp; / &nbsp; <span class="ver">V4.2.0</span></div><h2>Pronto para <span>embarcar?</span></h2><div class="buttons"><a class="cta download" download href="assets/BZN-Orbita.zip"><svg><use href="#down"/></svg>Baixar launcher</a><button id="share"><svg><use href="#copy"/></svg><span aria-live="polite">Copiar link</span></button></div><p>Apenas o launcher. O jogo base é necessário.</p></div></section>
+<section id="download" class="wrap reveal"><div class="end"><div class="mono">BZN DEVELOPMENTS &nbsp; / &nbsp; <span class="ver">V4.2.0</span></div><h2>Pronto para <span>embarcar?</span></h2><div class="buttons"><a class="cta download" download href="assets/BZN-Orbita.zip"><svg><use href="#down"/></svg>Baixar launcher (.zip)</a><button id="share"><svg><use href="#copy"/></svg><span aria-live="polite">Copiar link</span></button></div><p>O ZIP inclui apenas o launcher. <a class="shop" href="https://store.steampowered.com/app/1966720/Lethal_Company/" target="_blank" rel="noopener">Lethal Company na Steam ↗</a></p></div></section>
 </main>
 <footer class="wrap"><a class="logo" href="#topo"><img src="assets/bzn.png" alt="" width="38" height="38"><span>BZN<small>DEVELOPMENTS</small></span></a><p>Projeto independente da comunidade de Lethal Company.</p><a href="#topo">Voltar ao topo ↑</a></footer>
 

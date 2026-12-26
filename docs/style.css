@@ -53,3 +53,24 @@ h1 i{display:inline-block;font-style:normal;animation:typeIn .82s cubic-bezier(.
 @media(max-height:690px){.pin .device{display:none}.pin .walk{display:block}.step{padding-block:6px}.pin h2{margin:6px 0;font-size:32px}}
 @media(max-height:475px){#instalar .pin{padding-top:10px}.pin .kicker,.pin h2{display:none}.step h3{font-size:16px}.step p{font-size:13px}}
 
+
+.shop{color:#ffac7d;border-bottom:1px solid #ff865855;transition:color .25s}
+.shop:hover{color:white}
+.hero .required{line-height:1.8}
+.streaks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.streaks i{position:absolute;top:-4%;left:58%;width:160px;height:1px;background:linear-gradient(90deg,#ffc69a,transparent);rotate:-32deg;animation:comet7 9s linear infinite;opacity:0}
+.streaks i:nth-child(2){left:91%;animation-delay:3s;width:88px}
+.streaks i:nth-child(3){left:34%;animation-delay:5.7s;width:95px}
+@keyframes comet7{0%{opacity:0;transform:translateX(0)}5%{opacity:.9}16%,100%{opacity:0;transform:translateX(-53vw)}}
+.cinema{max-width:1250px}
+.cinema .film:not(:fullscreen):not(.large){width:min(94%,115vh,1140px)}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);width:min(94%,115vh,1140px);margin:28px auto 0;gap:2%;font-size:12px;text-transform:uppercase}
+.chapters div{color:#a39999;transition:color .3s}
+.chapters span{margin-right:12px;color:#bf7659}
+.chapters .now,.chapters .now span{color:#ffac77}
+.chapters i{display:block;height:2px;margin-top:10px;background:#ffffff22}
+.chapters i:after{content:"";display:block;height:100%;background:linear-gradient(90deg,#f85222,#ffbb83);transform-origin:left;transform:scaleX(var(--elapsed,0));box-shadow:0 0 10px #ff6122}
+.caption{margin-top:18px}
+@media(max-width:760px){.cinema .film:not(:fullscreen):not(.large),.chapters{width:100%}.chapters{font-size:10px;letter-spacing:0;text-align:center;margin-top:16px}.chapters span{display:none}.hero .buttons a{padding-inline:10px;font-size:13px}}
+
+

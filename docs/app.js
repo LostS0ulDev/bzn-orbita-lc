@@ -28,9 +28,15 @@ const clip=$('video'), film=$('.film'),frame=$('#showcase'),bar=$('.rail div'),t
 let inView=false, timer=0
 const stamp=t=>'00:'+String(Math.floor(t||0)).padStart(2,'0')
 clip.onloadedmetadata=()=>$('.total').textContent=stamp(clip.duration);if(clip.duration)clip.onloadedmetadata()
+const marks=[0,6.36,8.66,14.7],chapters=all('.chapters div')
 function track(){
  if(!inView||document.hidden)return
  bar.style.transform='scaleX('+(clip.currentTime/clip.duration||0)+')'
+ chapters.forEach((c,n)=>{
+ const pct=Math.max(0,Math.min(1,(clip.currentTime-marks[n])/((marks[n+1]||24.53)-marks[n])))
+ c.style.setProperty('--elapsed',pct)
+ c.classList.toggle('now',pct>0&&pct<1)
+ })
  const txt=stamp(clip.currentTime);if(time.textContent!==txt)time.textContent=txt
  timer=requestAnimationFrame(track)
 }
